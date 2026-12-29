@@ -1,9 +1,21 @@
 export const BCM_CONTACT = {
-  /** Enter official Zambia WhatsApp number in international digits without +, e.g. '260971234567' */
-  whatsappNumber: '',
+  whatsappNumber: '260766198100',
+  whatsappDisplay: '+260 766 198 100',
+  email: 'sales@bcmzambia.com',
+  addressLine1: 'Plot No. 2565A Miseshi Street Heavy Industrial Area,',
+  addressLine2: 'P.O Box 20227 Kitwe, Copperbelt Zambia.',
+  cityRegion: 'Kitwe, Copperbelt, Zambia',
   defaultWhatsAppMessage:
     'Hello BCM Zambia, I would like to enquire about an industrial engineering or component restoration service.',
 } as const;
+
+export function getMailtoUrl(subject?: string, body?: string): string {
+  const params = new URLSearchParams();
+  if (subject) params.set('subject', subject);
+  if (body) params.set('body', body);
+  const qs = params.toString();
+  return qs ? `mailto:${BCM_CONTACT.email}?${qs}` : `mailto:${BCM_CONTACT.email}`;
+}
 
 export const BCM_SOCIALS = {
   linkedin: 'https://www.linkedin.com',

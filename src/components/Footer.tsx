@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BCM_LOGOS, BCM_SERVICES, BCM_SOCIALS, getWhatsAppUrl } from '../data/bcmData';
+import { BCM_CONTACT, BCM_LOGOS, BCM_SERVICES, BCM_SOCIALS, getWhatsAppUrl } from '../data/bcmData';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 function LinkedInIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -48,6 +48,21 @@ export function Footer() {
               Specialist heavy equipment component rebuilding, surface restoration, general
               machining, metal fabrication, and sandblasting in Zambia.
             </p>
+            <address className="not-italic text-[13px] text-white/55 leading-[1.65] max-w-[310px] space-y-1.5">
+              <div>
+                {BCM_CONTACT.addressLine1}
+                <br />
+                {BCM_CONTACT.addressLine2}
+              </div>
+              <div>
+                <a
+                  href={`mailto:${BCM_CONTACT.email}`}
+                  className="text-[#D5B292] hover:text-white transition-colors duration-150"
+                >
+                  {BCM_CONTACT.email}
+                </a>
+              </div>
+            </address>
           </div>
 
           {/* Navigation Column */}
@@ -115,7 +130,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2.5 hover:text-white transition-colors duration-150"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#4ADE80] shrink-0" />
-                  <span>WhatsApp</span>
+                  <span>WhatsApp · {BCM_CONTACT.whatsappDisplay}</span>
                 </a>
               </li>
               <li>
@@ -158,7 +173,7 @@ export function Footer() {
         {/* Clean Legal Row */}
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12.5px] text-white/45">
           <p>© 2026 BCM Zambia. Precision in Detail.</p>
-          <p>Zambia</p>
+          <p>{BCM_CONTACT.cityRegion}</p>
         </div>
       </div>
     </footer>

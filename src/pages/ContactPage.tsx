@@ -1,11 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { ActionButton } from '../components/Button';
 import { RevealBlock } from '../components/Motion';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import { BCM_SERVICES, getWhatsAppUrl } from '../data/bcmData';
+import { BCM_CONTACT, BCM_SERVICES, getMailtoUrl, getWhatsAppUrl } from '../data/bcmData';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 const SERVICE_SELECT_OPTIONS = [
@@ -107,22 +107,56 @@ export function ContactPage() {
             {/* Left (4 cols): Calm Executive Overview */}
             <RevealBlock className="lg:col-span-4 space-y-10">
               <div>
-                <h2 className="text-[13px] font-medium text-[#9A744F] mb-3">Enquiry Desk</h2>
-                <p className="text-[16px] font-semibold text-[#1D1D1F]">Zambia</p>
-                <p className="mt-2.5 text-[14.5px] text-[#6E6E73] leading-[1.68]">
+                <h2 className="text-[13px] font-medium text-[#9A744F] mb-3">Workshop Address</h2>
+                <address className="not-italic text-[15px] font-medium text-[#1D1D1F] leading-[1.6]">
+                  {BCM_CONTACT.addressLine1}
+                  <br />
+                  {BCM_CONTACT.addressLine2}
+                </address>
+                <p className="mt-3 text-[14.5px] text-[#6E6E73] leading-[1.68]">
                   BCM Zambia coordinates workshop quotations, component assessments, and vendor
                   documentation directly with mining, industrial, and procurement teams.
                 </p>
+              </div>
+
+              <div id="whatsapp-desk" className="scroll-mt-28 pt-8 border-t border-black/[0.08]">
+                <h2 className="text-[13px] font-medium text-[#9A744F] mb-3">
+                  Direct Contact
+                </h2>
+                <p className="text-[14px] text-[#6E6E73] leading-[1.68] mb-4">
+                  Reach our sales and engineering desk directly via WhatsApp, telephone, or email.
+                </p>
+                <div className="flex flex-col items-start gap-3">
+                  <a
+                    href={getWhatsAppUrl(buildWhatsAppMessage())}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 text-[15px] font-medium text-[#1D1D1F] hover:text-[#1F9D55] transition-colors duration-150"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-[#1F9D55] shrink-0" />
+                    <span>WhatsApp {BCM_CONTACT.whatsappDisplay}</span>
+                  </a>
+                  <a
+                    href={getMailtoUrl(`Service Enquiry — ${serviceRequired}`, buildWhatsAppMessage())}
+                    className="inline-flex items-center gap-2.5 text-[14.5px] font-medium text-[#1D1D1F] hover:text-[#9A744F] transition-colors duration-150"
+                  >
+                    <Mail className="h-4 w-4 text-[#9A744F] shrink-0" aria-hidden="true" />
+                    <span>{BCM_CONTACT.email}</span>
+                  </a>
+                  <a
+                    href={`tel:+${BCM_CONTACT.whatsappNumber}`}
+                    className="text-[14px] text-[#6E6E73] hover:text-[#1D1D1F] transition-colors duration-150"
+                  >
+                    Call {BCM_CONTACT.whatsappDisplay}
+                  </a>
+                </div>
               </div>
 
               <div className="pt-8 border-t border-black/[0.08]">
                 <h2 className="text-[13px] font-medium text-[#9A744F] mb-4">Services Covered</h2>
                 <ul className="space-y-2.5 text-[14.5px] text-[#1D1D1F]">
                   {BCM_SERVICES.map((service) => (
-                    <li key={service.number} className="flex items-baseline gap-3">
-                      <span className="text-[12px] text-[#86868B] tabular-nums">
-                        {service.number}
-                      </span>
+                    <li key={service.slug}>
                       <button
                         type="button"
                         onClick={() => {
@@ -136,25 +170,6 @@ export function ContactPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div id="whatsapp-desk" className="scroll-mt-28 pt-8 border-t border-black/[0.08]">
-                <h2 className="text-[13px] font-medium text-[#9A744F] mb-3">
-                  WhatsApp Direct Desk
-                </h2>
-                <p className="text-[14px] text-[#6E6E73] leading-[1.68] mb-4">
-                  Prefer to enquire directly on WhatsApp? Start a message with your selected
-                  service pre-filled.
-                </p>
-                <a
-                  href={getWhatsAppUrl(buildWhatsAppMessage())}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[14.5px] font-medium text-[#1D1D1F] hover:text-[#1F9D55] transition-colors duration-150"
-                >
-                  <WhatsAppIcon className="h-4 w-4 text-[#1F9D55] shrink-0" />
-                  <span>WhatsApp Enquiry</span>
-                </a>
               </div>
 
               <div className="pt-8 border-t border-black/[0.08]">
@@ -421,7 +436,17 @@ export function ContactPage() {
                       className="inline-flex h-11 items-center justify-center gap-2 rounded-[6px] bg-[#1F9D55] px-5 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-[#198748]"
                     >
                       <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                      <span>Send Reference via WhatsApp</span>
+                      <span>Send via WhatsApp</span>
+                    </a>
+                    <a
+                      href={getMailtoUrl(
+                        `BCM Zambia Enquiry ${submittedRef} — ${serviceRequired}`,
+                        `${buildWhatsAppMessage()}\nReference: ${submittedRef}`
+                      )}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-[6px] border border-[#1D213E] bg-[#1D213E] px-5 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-[#2A3056]"
+                    >
+                      <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>Email {BCM_CONTACT.email}</span>
                     </a>
                     <ActionButton
                       type="button"
