@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+
+  /* BCM Zambia Brand Palette & Apple Neutral Surfaces */
+  --color-bcm-navy: #1D213E;
+  --color-bcm-navy-deep: #14182F;
+  --color-bcm-bronze: #D5B292;
+  --color-bcm-bronze-ink: #9A744F;
+  --color-ink: #1D1D1F;
+  --color-ink-secondary: #6E6E73;
+  --color-surface: #F5F5F7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #1D1D1F;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+  }
+}
+
+/* Smooth Apple-Grade Entrance Motion */
+@keyframes smoothRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.motion-enter {
+  animation: smoothRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-enter-1 {
+  animation: smoothRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.motion-enter-2 {
+  animation: smoothRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.motion-enter-3 {
+  animation: smoothRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+@keyframes routePulse {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.motion-route-pulse {
+  transform-origin: left center;
+  animation: routePulse 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.motion-cursor-blink {
+  animation: cursorBlink 1.15s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .motion-enter,
+  .motion-enter-1,
+  .motion-enter-2,
+  .motion-enter-3,
+  .motion-route-pulse,
+  .motion-cursor-blink {
+    animation: none !important;
+  }
+}
