@@ -28,6 +28,8 @@ export function AboutPage() {
                 <img
                   src={BCM_IMAGES.aboutEngine}
                   alt="Heavy-duty Caterpillar industrial diesel engine assembly with freshly fitted filtration and oil lines in workshop"
+                  decoding="async"
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-center"
                 />
               </div>

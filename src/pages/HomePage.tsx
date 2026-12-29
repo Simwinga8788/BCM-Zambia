@@ -62,11 +62,12 @@ export function HomePage() {
         <video
           ref={heroVideoRef}
           src={BCM_VIDEOS.hero}
+          poster={BCM_IMAGES.heroPoster}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
         />

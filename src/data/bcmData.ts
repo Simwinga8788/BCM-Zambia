@@ -45,15 +45,17 @@ export const BCM_LOGOS = {
 } as const;
 
 export const BCM_IMAGES = {
-  homeOverhaul: assetUrl('images/bcm-home-overhaul.jpg'),
-  serviceRebuild: assetUrl('images/bcm-component-rebuild.jpg'),
-  serviceRodRechroming: assetUrl('images/bcm-rod-rechroming.jpg'),
-  serviceBearingSpray: assetUrl('images/bcm-bearing-spray.jpg'),
-  serviceMachining: assetUrl('images/bcm-general-machining.jpg'),
-  serviceSandblasting: assetUrl('images/bcm-sandblasting.jpg'),
-  aboutEngine: assetUrl('images/bcm-about-engine.jpg'),
-  capabilitiesFabrication: assetUrl('images/bcm-fabrication.jpg'),
-  capabilitiesWorkshop: assetUrl('images/bcm-hero.jpg'),
+  heroPoster: assetUrl('images/bcm-hero-poster.webp'),
+  homeOverhaul: assetUrl('images/bcm-home-overhaul.webp'),
+  serviceRebuild: assetUrl('images/bcm-component-rebuild.webp'),
+  serviceRodRechroming: assetUrl('images/bcm-rod-rechroming.webp'),
+  serviceBearingSpray: assetUrl('images/bcm-bearing-spray.webp'),
+  serviceMachining: assetUrl('images/bcm-general-machining.webp'),
+  serviceFabricationPoster: assetUrl('images/bcm-metal-fabrication-poster.webp'),
+  serviceSandblasting: assetUrl('images/bcm-sandblasting.webp'),
+  aboutEngine: assetUrl('images/bcm-about-engine.webp'),
+  capabilitiesFabrication: assetUrl('images/bcm-fabrication.webp'),
+  capabilitiesWorkshop: assetUrl('images/bcm-hero.webp'),
 } as const;
 
 export const BCM_VIDEOS = {
@@ -68,6 +70,7 @@ export interface BcmService {
   category: string;
   image?: string;
   video?: string;
+  videoPoster?: string;
   imageAlt?: string;
   imagePosition?: string;
   shortDescription: string;
@@ -175,6 +178,7 @@ export const BCM_SERVICES: BcmService[] = [
     title: 'Metal Fabrication',
     category: 'Structural Engineering',
     video: BCM_VIDEOS.serviceFabrication,
+    videoPoster: BCM_IMAGES.serviceFabricationPoster,
     imageAlt: 'Industrial metal fabrication and structural steelwork in progress',
     imagePosition: 'object-center',
     shortDescription: 'Industrial metal fabrication and engineering work.',

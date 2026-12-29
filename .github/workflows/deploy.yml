@@ -40,8 +40,12 @@ jobs:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
 
-      - name: Add SPA fallback and disable Jekyll
+      - name: Add SPA routes (HTTP 200), fallback, and disable Jekyll
         run: |
+          for route in services about capabilities contact; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
 

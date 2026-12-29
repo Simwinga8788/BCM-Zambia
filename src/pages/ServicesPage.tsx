@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
@@ -5,6 +6,67 @@ import { ActionLink } from '../components/Button';
 import { RevealBlock } from '../components/Motion';
 import { BCM_SERVICES, type BcmService } from '../data/bcmData';
 import { usePageMeta } from '../hooks/usePageMeta';
+
+function LazyServiceVideo({
+  src,
+  poster,
+  label,
+  className,
+}: {
+  src: string;
+  poster?: string;
+  label: string;
+  className: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          if (!reducedMotion && video.src) {
+            void video.play().catch(() => {});
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { rootMargin: '250px 0px', threshold: 0.05 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!shouldLoad || !video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    void video.play().catch(() => {});
+  }, [shouldLoad]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={shouldLoad ? src : undefined}
+      poster={poster}
+      aria-label={label}
+      loop
+      muted
+      playsInline
+      preload="none"
+      className={className}
+    />
+  );
+}
 
 function ServiceCard({ service, index }: { service: BcmService; index: number }) {
   const enquiryPath = `/contact?service=${encodeURIComponent(service.title)}`;
@@ -18,14 +80,10 @@ function ServiceCard({ service, index }: { service: BcmService; index: number })
         {/* Unified 16:10 Media Plate with Service Title & Category Inside (No Number) */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#14182F]">
           {service.video ? (
-            <video
+            <LazyServiceVideo
               src={service.video}
-              aria-label={service.imageAlt ?? service.title}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
+              poster={service.videoPoster}
+              label={service.imageAlt ?? service.title}
               className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${service.imagePosition ?? 'object-center'}`}
             />
           ) : service.image ? (
@@ -33,6 +91,7 @@ function ServiceCard({ service, index }: { service: BcmService; index: number })
               src={service.image}
               alt={service.imageAlt ?? service.title}
               loading="lazy"
+              decoding="async"
               className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${service.imagePosition ?? 'object-center'}`}
             />
           ) : (

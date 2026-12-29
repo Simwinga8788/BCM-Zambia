@@ -193,6 +193,7 @@ export function ParallaxPlate({
         src={src}
         alt={alt}
         loading={loading}
+        decoding="async"
         className={`h-full w-full object-cover ${imgClassName}`}
         style={{
           transform: reduced ? 'none' : 'translate3d(0, 0, 0) scale(1.06)',
@@ -394,6 +395,7 @@ export function TactileMediaFrame({ src, alt, className = '' }: TactileMediaFram
         src={src}
         alt={alt}
         loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover object-center transition-transform duration-150"
       />
     </div>
