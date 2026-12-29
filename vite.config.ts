@@ -4,9 +4,11 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
+  const rawBase = (env.VITE_BASE_PATH || '/').trim()
+  const base = rawBase === '/' ? '/' : `${rawBase.replace(/\/+$/, '')}/`
 
   return {
-    base: env.VITE_BASE_PATH || '/',
+    base,
     plugins: [react(), tailwindcss()],
     server: {
       host: '127.0.0.1',
