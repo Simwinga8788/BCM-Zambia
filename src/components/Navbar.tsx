@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { BCM_LOGOS } from '../data/bcmData';
 
 const NAV_LINKS = [
   { label: 'Services', to: '/services' },
@@ -28,7 +29,7 @@ export function Navbar() {
             aria-label="BCM Zambia — Return to Homepage"
           >
             <img
-              src="/bcm-logo-navy.png"
+              src={BCM_LOGOS.navy}
               alt="BCM Zambia — Precision in Detail"
               className="h-12 sm:h-14 w-auto object-contain"
             />

@@ -20,21 +20,33 @@ export function getWhatsAppUrl(message?: string): string {
   return `https://api.whatsapp.com/send?text=${text}`;
 }
 
+export function assetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  return `${base}${path.replace(/^\/+/, '')}`;
+}
+
+export const BCM_LOGOS = {
+  navy: assetUrl('bcm-logo-navy.png'),
+  transparent: assetUrl('bcm-logo-transparent.png'),
+} as const;
+
 export const BCM_IMAGES = {
-  homeOverhaul: '/images/bcm-home-overhaul.jpg',
-  serviceRebuild: '/images/bcm-component-rebuild.jpg',
-  serviceRodRechroming: '/images/bcm-rod-rechroming.jpg',
-  serviceBearingSpray: '/images/bcm-bearing-spray.jpg',
-  serviceMachining: '/images/bcm-general-machining.jpg',
-  serviceSandblasting: '/images/bcm-sandblasting.jpg',
-  aboutEngine: '/images/bcm-about-engine.jpg',
-  capabilitiesFabrication: '/images/bcm-fabrication.jpg',
-  capabilitiesWorkshop: '/images/bcm-hero.jpg',
+  homeOverhaul: assetUrl('images/bcm-home-overhaul.jpg'),
+  serviceRebuild: assetUrl('images/bcm-component-rebuild.jpg'),
+  serviceRodRechroming: assetUrl('images/bcm-rod-rechroming.jpg'),
+  serviceBearingSpray: assetUrl('images/bcm-bearing-spray.jpg'),
+  serviceMachining: assetUrl('images/bcm-general-machining.jpg'),
+  serviceSandblasting: assetUrl('images/bcm-sandblasting.jpg'),
+  aboutEngine: assetUrl('images/bcm-about-engine.jpg'),
+  capabilitiesFabrication: assetUrl('images/bcm-fabrication.jpg'),
+  capabilitiesWorkshop: assetUrl('images/bcm-hero.jpg'),
 } as const;
 
 export const BCM_VIDEOS = {
-  hero: '/videos/bcm-hero.mp4',
-  serviceFabrication: '/videos/bcm-metal-fabrication.mp4',
+  hero: assetUrl('videos/bcm-hero.mp4'),
+  serviceFabrication: assetUrl('videos/bcm-metal-fabrication.mp4'),
 } as const;
 
 export interface BcmService {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BCM_SERVICES, BCM_SOCIALS, getWhatsAppUrl } from '../data/bcmData';
+import { BCM_LOGOS, BCM_SERVICES, BCM_SOCIALS, getWhatsAppUrl } from '../data/bcmData';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 function LinkedInIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -39,7 +39,7 @@ export function Footer() {
               className="inline-block transition-opacity duration-150 hover:opacity-90"
             >
               <img
-                src="/bcm-logo-transparent.png"
+                src={BCM_LOGOS.transparent}
                 alt="BCM Zambia — Precision in Detail"
                 className="h-24 sm:h-28 w-auto object-contain"
               />
